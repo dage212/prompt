@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import type { Prompt } from '../types'
+import { resolveMediaUrl } from '../utils/media'
 
 interface PromptCardProps {
   prompt: Prompt
@@ -27,6 +28,9 @@ export default function PromptCard({ prompt, index }: PromptCardProps) {
     setTimeout(() => setCopied(false), 2000)
   }
 
+  const mediaSrc = resolveMediaUrl(prompt.media.src)
+  const posterSrc = prompt.media.poster ? resolveMediaUrl(prompt.media.poster) : undefined
+
   return (
     <article
       className="card group animate-fade-up"
@@ -41,13 +45,13 @@ export default function PromptCard({ prompt, index }: PromptCardProps) {
             loop
             playsInline
             preload="metadata"
-            src={prompt.media.src}
-            poster={prompt.media.poster}
+            src={mediaSrc}
+            poster={posterSrc}
           />
         ) : (
           <img
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            src={prompt.media.src}
+            src={mediaSrc}
             alt={prompt.title}
             loading="lazy"
             onError={(e) => {
